@@ -6,7 +6,7 @@
 
 <img src="docs/demo.gif" alt="演示：收听语音 → 总结留言 → 总结问题 → 输出提示 → 直播复盘" width="640">
 
-完整演示视频（56 秒，页面里的昵称和直播间信息已打码）：[docs/demo.mp4](docs/demo.mp4)
+完整演示视频（56 秒，带配乐，页面里的昵称和直播间信息已打码）：[docs/demo.mp4](docs/demo.mp4)
 
 ## 能做什么
 
