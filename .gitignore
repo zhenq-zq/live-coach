@@ -1,0 +1,11 @@
+data/
+vendor/
+.venv/
+.env
+__pycache__/
+models/
+demo/build/
+.DS_Store
+0_交付/*.mp4
+0_交付/*.gif
+cookie.txt

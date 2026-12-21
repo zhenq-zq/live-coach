@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="coach-token" content="__TOKEN__">
+<title>直播提示</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="stage">
+  <div class="aur a1"></div><div class="aur a2"></div>
+
+  <!-- the thin top line: who is being followed, and the three things one might do -->
+  <header id="bar">
+    <i id="dot"></i><span id="host"></span><button id="roomno" type="button" title="点击复制直播间链接"></button><span id="status">连接中</span>
+    <span class="gap"></span>
+    <button id="switch" type="button" hidden>切换房间</button>
+    <button id="stop" class="danger" type="button" hidden>停止</button>
+    <button id="quit" type="button">退出</button>
+  </header>
+
+  <!-- one form: large in the middle before anything is collected, a small popup for switching rooms -->
+  <form id="form" hidden>
+    <h1>直播提示</h1>
+    <div class="line">
+      <input id="room" placeholder="请输入直播间链接或房间号" aria-label="直播间链接或房间号" autocomplete="off" spellcheck="false">
+      <button id="go" class="primary" type="submit">开始</button>
+    </div>
+    <p id="why"></p>
+    <details>
+      <summary>更多设置</summary>
+      <input id="topic" placeholder="直播主题（选填）" autocomplete="off">
+      <label class="check"><input type="checkbox" id="audio">保存录音<small>未勾选时仍提供实时字幕，但不保存音频</small></label>
+      <label class="check"><input type="checkbox" id="context">字幕用于 AI 分析<small>关闭后仅发送观众留言；昵称与长号码会事先移除</small></label>
+    </details>
+  </form>
+
+  <div id="main" hidden>
+    <div class="glass" id="live"></div>
+    <h2 class="t-voice">发言</h2>
+    <span id="listening"></span>
+    <h2 class="t-typed">留言</h2>
+    <div class="flash" id="f0"></div><div class="flash" id="f1"></div>
+    <div class="gate"><i></i></div>
+    <div class="col" id="c0"></div>
+    <div class="col" id="c1"></div>
+    <button type="button" class="latest" id="back0" hidden>↑ 返回最新</button>
+    <button type="button" class="latest" id="back1" hidden>↑ 返回最新</button>
+    <div class="vline"></div>
+    <div id="cnt" hidden>已过滤 <span id="n">0</span></div>
+
+    <div class="glass" id="board"></div>
+    <h2 class="t-q">新问题</h2>
+    <div id="newest"></div>
+    <div class="qsep"></div>
+    <h2 class="t-hot">热门</h2>
+    <span id="qn"></span>
+    <div id="list"></div>
+    <div id="ans" class="none"><h3 id="anshead"></h3><div id="ansbody"></div></div>
+    <div id="acts">
+      <button type="button" class="more back" id="copy" hidden>复制提示词</button>
+      <button type="button" class="more" id="deep" hidden>深度解析</button>
+    </div>
+
+    <canvas id="sand"></canvas>
+    <canvas id="fx"></canvas>
+  </div>
+  <div id="alert" role="status" title="点击关闭" hidden></div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+(version 1)
+(allow default)
+(deny network*)
+(deny file-read-data (subpath "/Users") (subpath "/Volumes"))
+(allow file-read-data (subpath (param "PROJECT")) (subpath (param "PYHOME")))
+(deny file-write*)
+(allow file-write* (subpath (param "WORK")) (literal "/dev/null") (literal "/dev/stdout") (literal "/dev/stderr") (literal "/dev/dtracehelper"))

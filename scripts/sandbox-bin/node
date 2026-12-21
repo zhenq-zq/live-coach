@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs the obfuscated signer with no network, no writes, no reads under /Users, no child processes.
+here=$(cd "$(dirname "$0")" && pwd)
+node_bin=$(/opt/homebrew/bin/node -p 'require("fs").realpathSync(process.execPath)')
+sign_js="$here/../../vendor/DouyinBarrage/sign.js"
+[ "$(cd "$(dirname "$1")" && pwd -P)/$(basename "$1")" = "$(cd "$(dirname "$sign_js")" && pwd -P)/sign.js" ] || { echo "refusing to run $1" >&2; exit 64; }
+cd / && exec env -i /usr/bin/sandbox-exec -D "SIGN_JS=$(cd "$(dirname "$sign_js")" && pwd -P)/sign.js" -D "NODE=$node_bin" \
+  -f "$here/sign.sb" "$node_bin" "$(cd "$(dirname "$here/../../vendor/DouyinBarrage/sign.js")" && pwd -P)/sign.js"
